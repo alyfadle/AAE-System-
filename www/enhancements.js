@@ -83,6 +83,7 @@
     }
   }
 
+  // إصلاح شاشة الدخول والإعداد الأول
   function showLogin(firstSetup = false) {
     const overlay = el('loginOverlay');
     if (!overlay) return;
@@ -97,7 +98,7 @@
     setText(
       'loginMessage',
       firstSetup
-        ? 'أنشئ رمز مدير لا يقل عن 4 أرقام'
+        ? 'أنشئ رمز مدير من 4 إلى 12 رقمًا'
         : 'سجّل الدخول للمتابعة'
     );
 
@@ -107,11 +108,28 @@
     );
 
     const userWrap = el('loginUserWrap');
-    if (userWrap) userWrap.hidden = firstSetup;
+    const usernameInput = el('loginUsername');
+
+    if (userWrap) {
+      userWrap.hidden = firstSetup;
+    }
+
+    // منع المتصفح من تعطيل إرسال نموذج الإعداد الأول
+    if (usernameInput) {
+      usernameInput.required = !firstSetup;
+      usernameInput.disabled = firstSetup;
+
+      if (firstSetup) {
+        usernameInput.value = '';
+      }
+    }
 
     const pin = el('loginPin');
+
     if (pin) {
       pin.value = '';
+      pin.required = true;
+      pin.disabled = false;
       setTimeout(() => pin.focus(), 100);
     }
 
@@ -175,6 +193,7 @@
         return notify('رمز الدخول يجب أن يكون من 4 إلى 12 رقمًا');
       }
 
+      // إنشاء رمز المدير لأول مرة
       if (!db.settings.adminPinHash) {
         const secret = salt();
 
@@ -191,6 +210,8 @@
           role: 'admin',
           permissions: PERMS
         };
+
+        db.settings.currentUser = currentUser.name;
 
         hideLogin();
         applyBrand();
@@ -586,7 +607,6 @@
       const qty = Number(data.get('qty'));
       const cost = Number(data.get('cost'));
 
-      // حقل الدفع اختياري في النموذج الحالي.
       const paid = Number(data.get('paid') || 0);
       const total = qty * cost;
 
