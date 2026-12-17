@@ -1,9 +1,11 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="dark" data-style="midnight">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Brand Store ERP - نظام إدارة المتجر والمبيعات والمخزون">
   <title>Brand Store ERP</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,15 +13,17 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">BS</div>
+        <div class="brand-mark" id="mainLogo">BS</div>
         <div>
           <b id="storeName">BRAND STORE</b>
-          <small>نظام الإدارة والمبيعات</small>
+          <small id="storeSubtitleDisplay">نظام الإدارة والمبيعات</small>
         </div>
       </div>
+
       <div class="top-actions">
         <span class="offline"><i></i> يعمل بدون إنترنت</span>
-        <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">◐</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="تغيير المظهر">◐</button>
+        <button class="icon-btn" id="logoutBtn" type="button" aria-label="تسجيل الخروج" title="تسجيل الخروج">⇥</button>
       </div>
     </header>
 
@@ -35,16 +39,23 @@
           </div>
           <div class="date-pill" id="todayLabel"></div>
         </div>
+
         <div class="stats-grid" id="statsGrid"></div>
+
         <div class="section-heading">
-          <div><h2>الوصول السريع</h2><p>ابدأ أهم العمليات من هنا</p></div>
+          <div>
+            <h2>الوصول السريع</h2>
+            <p>ابدأ أهم العمليات من هنا</p>
+          </div>
         </div>
+
         <div class="quick-grid">
           <button class="quick-card blue" data-go="pos"><span>＋</span><b>فاتورة جديدة</b><small>بيع وتحصيل</small></button>
           <button class="quick-card violet" data-go="inventory"><span>▦</span><b>إضافة مخزون</b><small>تسجيل صنف جديد</small></button>
           <button class="quick-card green" data-go="services"><span>⇄</span><b>حركة خدمة</b><small>محفظة أو ماكينة</small></button>
           <button class="quick-card amber" data-go="repairs"><span>⌁</span><b>تذكرة صيانة</b><small>استلام جهاز</small></button>
         </div>
+
         <div class="panel">
           <div class="panel-head">
             <div><h2>آخر الفواتير</h2><p>أحدث عمليات البيع المسجلة</p></div>
@@ -61,6 +72,7 @@
           <h1>نقطة البيع</h1>
           <p>أنشئ فاتورة واحسب المدفوع والمتبقي تلقائيًا.</p>
         </div>
+
         <div class="two-col">
           <div class="panel">
             <div class="panel-head">
@@ -69,10 +81,11 @@
             <input id="posSearch" class="control" placeholder="ابحث باسم الصنف…">
             <div id="posProducts" class="product-grid"></div>
           </div>
+
           <div class="panel cart-panel">
             <div class="panel-head">
               <div><h2>سلة الفاتورة</h2><p id="cartCount">0 أصناف</p></div>
-              <button class="text-btn" id="clearCart">تفريغ</button>
+              <button class="text-btn" id="clearCart" type="button">تفريغ</button>
             </div>
             <div id="cartItems" class="list empty-state">السلة فارغة، أضف صنفًا للبدء.</div>
             <label class="field-label">العميل</label>
@@ -85,9 +98,10 @@
               </div>
               <div class="grand"><span>المتبقي آجل</span><b id="cartCredit">0.00 ج.م</b></div>
             </div>
-            <button class="primary-btn full" id="checkoutBtn">حفظ الفاتورة</button>
+            <button class="primary-btn full" id="checkoutBtn" type="button">حفظ الفاتورة</button>
           </div>
         </div>
+
         <div class="panel">
           <div class="panel-head">
             <div><h2>سجل الفواتير</h2><p>كل الفواتير المحفوظة على الجهاز</p></div>
@@ -103,6 +117,7 @@
           <h1>المخزون</h1>
           <p>تابع الكميات والتكلفة وسعر البيع.</p>
         </div>
+
         <div class="panel">
           <div class="panel-head">
             <div><h2>إضافة صنف أو توريد</h2><p>يتم تحديث رصيد الصنف تلقائيًا عند تكرار اسمه.</p></div>
@@ -115,6 +130,7 @@
             <button class="primary-btn" type="submit">＋ حفظ الصنف</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head">
             <div><h2>قائمة المخزون</h2><p id="stockSummary"></p></div>
@@ -131,6 +147,7 @@
           <h1>الحسابات</h1>
           <p>إدارة الأرصدة وتسجيل التحصيل والسداد.</p>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>إضافة طرف</h2><p>عميل أو مورد</p></div></div>
           <form id="partyForm" class="form-grid">
@@ -142,17 +159,19 @@
                 <option value="supplier">مورد</option>
               </select>
             </label>
-            <button class="primary-btn">إضافة</button>
+            <button class="primary-btn" type="submit">إضافة</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>تسجيل دفعة</h2><p>التحصيل من عميل أو السداد لمورد</p></div></div>
           <form id="paymentForm" class="form-grid">
             <label>الطرف<select name="party" id="paymentParty" class="control"></select></label>
             <label>المبلغ<input name="amount" type="number" min="0.01" step="0.01" class="control" required></label>
-            <button class="primary-btn">تسجيل الدفعة</button>
+            <button class="primary-btn" type="submit">تسجيل الدفعة</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head">
             <div><h2>الأرصدة</h2><p>الموجب للعميل يعني عليه مبلغ للمحل، والمورد يظهر رصيده المستحق للمورد كقيمة سالبة.</p></div>
@@ -168,6 +187,7 @@
           <h1>الخدمات المالية</h1>
           <p>تسجيل حركات الماكينات والمحافظ محاسبيًا محليًا.</p>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>إضافة قناة مالية</h2><p>ماكينة شحن أو محفظة</p></div></div>
           <form id="channelForm" class="form-grid">
@@ -179,9 +199,10 @@
               </select>
             </label>
             <label>الرصيد الافتتاحي<input name="balance" type="number" min="0" step="0.01" class="control" value="0"></label>
-            <button class="primary-btn">إضافة قناة</button>
+            <button class="primary-btn" type="submit">إضافة قناة</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>تسجيل حركة</h2><p>حدد نوع الحركة وتأثيرها على الرصيد</p></div></div>
           <form id="channelTxForm" class="form-grid">
@@ -195,9 +216,10 @@
             </label>
             <label>المبلغ<input name="amount" type="number" min="0.01" step="0.01" class="control" required></label>
             <label>العمولة / الربح<input name="profit" type="number" min="0" step="0.01" class="control" value="0"></label>
-            <button class="primary-btn">حفظ الحركة</button>
+            <button class="primary-btn" type="submit">حفظ الحركة</button>
           </form>
         </div>
+
         <div class="channel-grid" id="channelList"></div>
         <div class="panel">
           <div class="panel-head"><div><h2>سجل حركات الخدمات</h2><p>آخر العمليات المسجلة</p></div></div>
@@ -212,6 +234,7 @@
           <h1>تذاكر الصيانة</h1>
           <p>استلام الأجهزة ومتابعة حالة الإصلاح والتسليم.</p>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>استلام جهاز</h2><p>سجل بيانات الجهاز والعطل</p></div></div>
           <form id="repairForm" class="form-grid">
@@ -220,9 +243,10 @@
             <label>الجهاز<input name="device" class="control" required></label>
             <label>وصف العطل<input name="issue" class="control" required></label>
             <label>المصنعية المتوقعة<input name="fee" type="number" min="0" step="0.01" class="control" value="0"></label>
-            <button class="primary-btn">＋ فتح تذكرة</button>
+            <button class="primary-btn" type="submit">＋ فتح تذكرة</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>متابعة التذاكر</h2><p>غيّر الحالة عند تقدم العمل</p></div></div>
           <div id="repairList" class="table-wrap"></div>
@@ -236,7 +260,9 @@
           <h1>الخزينة والموظفون</h1>
           <p>متابعة المصروفات وحركة النقدية ومستحقات الموظفين.</p>
         </div>
+
         <div class="stats-grid finance-stats" id="financeStats"></div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>تسجيل مصروف</h2><p>يخصم المبلغ من نقدية الدرج فور الحفظ.</p></div></div>
           <form id="expenseForm" class="form-grid">
@@ -248,9 +274,10 @@
             </label>
             <label>المبلغ<input name="amount" type="number" min="0.01" step="0.01" class="control" required></label>
             <label>ملاحظات<input name="note" class="control"></label>
-            <button class="primary-btn">حفظ المصروف</button>
+            <button class="primary-btn" type="submit">حفظ المصروف</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>حركة الخزينة</h2><p>تسجيل إيداع أو سحب يدوي مع سبب الحركة.</p></div></div>
           <form id="cashMoveForm" class="form-grid">
@@ -261,34 +288,39 @@
             </label>
             <label>المبلغ<input name="amount" type="number" min="0.01" step="0.01" class="control" required></label>
             <label>البيان<input name="note" class="control" required placeholder="رصيد افتتاحي / سحب شخصي"></label>
-            <button class="primary-btn">تسجيل الحركة</button>
+            <button class="primary-btn" type="submit">تسجيل الحركة</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>إضافة موظف</h2><p>سجل أسماء العاملين لمتابعة العمولات.</p></div></div>
           <form id="employeeForm" class="form-grid">
             <label>اسم الموظف<input name="name" class="control" required></label>
             <label>الهاتف<input name="phone" class="control" inputmode="tel"></label>
-            <button class="primary-btn">إضافة موظف</button>
+            <button class="primary-btn" type="submit">إضافة موظف</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>إضافة عمولة مستحقة</h2><p>تضاف إلى مستحقات الموظف ولا تخصم من الخزينة إلا عند الصرف.</p></div></div>
           <form id="commissionForm" class="form-grid">
             <label>الموظف<select name="employee" id="commissionEmployee" class="control"></select></label>
             <label>البيان<input name="note" class="control" required placeholder="عمولة مبيعات / خدمات"></label>
             <label>قيمة العمولة<input name="amount" type="number" min="0.01" step="0.01" class="control" required></label>
-            <button class="primary-btn">إثبات العمولة</button>
+            <button class="primary-btn" type="submit">إثبات العمولة</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>الموظفون والمستحقات</h2><p>صرف المستحقات يخصم من الخزينة.</p></div></div>
           <div id="employeeList" class="table-wrap"></div>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>سجل المصروفات</h2><p>أحدث المصروفات المسجلة.</p></div></div>
           <div id="expenseList" class="table-wrap"></div>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>سجل حركة الخزينة</h2><p>كل الإيداعات والسحوبات والمصروفات وصرف العمولات.</p></div></div>
           <div id="cashLedgerList" class="table-wrap"></div>
@@ -302,41 +334,48 @@
           <h1>التقارير وتقفيل الوردية</h1>
           <p>ملخص المبيعات والربحية والمصروفات ومراجعة النقدية خلال فترة محددة.</p>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>الفترة المحاسبية</h2><p>حدد بداية ونهاية الفترة لعرض النتائج.</p></div></div>
           <form id="reportFilter" class="form-grid">
             <label>من تاريخ<input class="control" type="date" name="from" id="reportFrom"></label>
             <label>إلى تاريخ<input class="control" type="date" name="to" id="reportTo"></label>
-            <button class="primary-btn">تحديث التقرير</button>
+            <button class="primary-btn" type="submit">تحديث التقرير</button>
           </form>
         </div>
+
         <div class="stats-grid" id="reportStats"></div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>ملخص الأرباح والخسائر</h2><p>صافي الربح التشغيلي تقديري وفق الحركات المسجلة.</p></div></div>
           <div id="profitLossReport" class="table-wrap"></div>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>تفاصيل حركة الفترة</h2><p>المبيعات والتحصيل والآجل والمصروفات وعمولات الخدمات.</p></div></div>
           <div id="periodDetails" class="table-wrap"></div>
         </div>
+
         <div class="panel">
-          <div class="panel-head"><div><h2>كشف حساب عميل أو مورد</h2><p>يعرض الحركات التفصيلية التي تم تسجيلها بعد تفعيل هذا الإصدار.</p></div></div>
+          <div class="panel-head"><div><h2>كشف حساب عميل أو مورد</h2><p>الحركات التفصيلية المسجلة للطرف.</p></div></div>
           <form id="statementForm" class="form-grid">
             <label>الطرف<select class="control" id="statementParty" name="party"></select></label>
-            <button class="secondary-btn">عرض كشف الحساب</button>
+            <button class="secondary-btn" type="submit">عرض كشف الحساب</button>
           </form>
           <div id="statementResult" class="table-wrap"></div>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>تقفيل الوردية</h2><p>قارن النقدية الفعلية في الدرج بالرصيد المتوقع.</p></div></div>
           <div id="shiftSummary"></div>
           <form id="shiftCloseForm" class="form-grid">
             <label>النقدية الفعلية عند العد<input class="control" type="number" name="counted" min="0" step="0.01" required></label>
             <label>ملاحظات التقفيل<input class="control" name="note" placeholder="اختياري"></label>
-            <button class="primary-btn">تقفيل الوردية</button>
+            <button class="primary-btn" type="submit">تقفيل الوردية</button>
           </form>
           <div id="shiftHistory" class="table-wrap"></div>
         </div>
+
         <div class="panel">
           <div class="panel-head">
             <div><h2>مركز المراجعة والمطابقة</h2><p>فحص داخلي للخزينة والمحافظ والمخزون والعملاء والموردين دون تسوية تلقائية.</p></div>
@@ -345,24 +384,30 @@
           <div class="stats-grid" id="reconcileSummary"></div>
           <div id="reconcileResults" class="table-wrap"></div>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>تسجيل جرد فعلي / مطابقة</h2><p>يُحفظ الفرق فقط دون تعديل الرصيد الدفتري.</p></div></div>
           <form id="reconcileForm" class="form-grid">
             <label>نوع المطابقة
               <select class="control" id="reconcileType" name="type">
-                <option value="cash">الخزينة</option><option value="wallet">محفظة / ماكينة</option><option value="stock">المخزون</option><option value="party">عميل / مورد</option>
+                <option value="cash">الخزينة</option>
+                <option value="wallet">محفظة / ماكينة</option>
+                <option value="stock">المخزون</option>
+                <option value="party">عميل / مورد</option>
               </select>
             </label>
             <label>الحساب / الصنف<select class="control" id="reconcileTarget" name="target"></select></label>
             <label>القيمة الفعلية<input class="control" id="reconcileActual" name="actual" type="number" min="0" step="0.01" required></label>
             <label>ملاحظات<input class="control" id="reconcileNote" name="note" placeholder="سبب الفرق أو تفاصيل الجرد"></label>
-            <button class="primary-btn">حفظ نتيجة المطابقة</button>
+            <button class="primary-btn" type="submit">حفظ نتيجة المطابقة</button>
           </form>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>سجل المطابقات السابقة</h2><p>تاريخ الجرد والفروق المسجلة.</p></div></div>
           <div id="reconcileHistory" class="table-wrap"></div>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>سجل التدقيق التاريخي</h2><p>سجل عمليات دون أدوات حذف أو تعديل من الواجهة.</p></div></div>
           <div id="auditHistory" class="table-wrap"></div>
@@ -376,6 +421,7 @@
           <h1>المشتريات</h1>
           <p>تسجيل مشتريات المتجر ومتابعة الموردين والتكلفة.</p>
         </div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>فاتورة مشتريات جديدة</h2><p>تسجيل التوريد وإضافته للمخزون.</p></div></div>
           <form id="purchaseForm" class="form-grid">
@@ -383,12 +429,15 @@
             <label>الصنف<select id="purchaseProduct" name="product" class="control"></select></label>
             <label>الكمية<input name="qty" type="number" min="1" step="1" class="control" required value="1"></label>
             <label>تكلفة الوحدة<input name="cost" type="number" min="0" step="0.01" class="control" required></label>
+            <label>المبلغ المدفوع<input name="paid" type="number" min="0" step="0.01" class="control" value="0"></label>
             <label>رقم الفاتورة<input name="invoiceNo" class="control" placeholder="اختياري"></label>
             <label>ملاحظات<input name="note" class="control"></label>
             <button class="primary-btn" type="submit">حفظ المشتريات</button>
           </form>
         </div>
+
         <div class="stats-grid" id="purchaseStats"></div>
+
         <div class="panel">
           <div class="panel-head"><div><h2>سجل المشتريات</h2><p>الفواتير والتوريدات المسجلة.</p></div></div>
           <div id="purchaseList" class="table-wrap"></div>
@@ -410,7 +459,7 @@
             <label>الوصف أسفل الاسم<input id="storeSubtitle" name="storeSubtitle" class="control" value="نظام الإدارة والمبيعات"></label>
             <label>حروف/اسم الشعار<input id="logoText" name="logoText" class="control" value="BS"></label>
             <label>رسالة الترحيب<input id="welcomeText" name="welcomeText" class="control" value="أهلاً بك في Brand Store ERP"></label>
-            <button class="primary-btn">حفظ تخصيص المتجر</button>
+            <button class="primary-btn" type="submit">حفظ تخصيص المتجر</button>
           </form>
         </div>
 
@@ -419,6 +468,7 @@
             <div><h2>اختيار الثيم</h2><p>اختار الشكل اللي يناسبك، وتقدر تغيره في أي وقت.</p></div>
             <span class="badge ok">6 ثيمات</span>
           </div>
+
           <div class="theme-gallery" id="themeGallery">
             <button type="button" class="theme-option" data-style="midnight"><span class="theme-preview midnight-preview"><i></i><i></i><i></i></span><b>Midnight</b><small>داكن فاخر</small></button>
             <button type="button" class="theme-option" data-style="pearl"><span class="theme-preview pearl-preview"><i></i><i></i><i></i></span><b>Pearl</b><small>فاتح هادئ</small></button>
@@ -427,6 +477,7 @@
             <button type="button" class="theme-option" data-style="glass"><span class="theme-preview glass-preview"><i></i><i></i><i></i></span><b>Glass</b><small>زجاجي شفاف</small></button>
             <button type="button" class="theme-option" data-style="sunset"><span class="theme-preview sunset-preview"><i></i><i></i><i></i></span><b>Sunset</b><small>بنفسجي دافئ</small></button>
           </div>
+
           <p class="hint">زر الشمس والقمر أعلى التطبيق يبدّل بين الوضع الفاتح والداكن مع الاحتفاظ بالثيم المختار.</p>
         </div>
 
@@ -435,6 +486,7 @@
           <div class="panel-head">
             <div><h2>إدارة المستخدمين والصلاحيات</h2><p>إنشاء حسابات للموظفين وتحديد الأقسام المسموح بها.</p></div>
           </div>
+
           <form id="userForm" class="form-grid">
             <label>اسم الموظف<input id="userName" name="name" class="control" required></label>
             <label>اسم المستخدم<input id="username" name="username" class="control" required autocomplete="off"></label>
@@ -446,6 +498,7 @@
                 <option value="admin">مدير النظام</option>
               </select>
             </label>
+
             <div class="permission-grid">
               <label><input type="checkbox" name="permissions" value="pos" checked> المبيعات والكاشير</label>
               <label><input type="checkbox" name="permissions" value="inventory" checked> المخزون</label>
@@ -457,8 +510,10 @@
               <label><input type="checkbox" name="permissions" value="purchases"> المشتريات</label>
               <label><input type="checkbox" name="permissions" value="admin"> الإعدادات والإدارة</label>
             </div>
+
             <button class="primary-btn" type="submit">إضافة المستخدم</button>
           </form>
+
           <div id="userList" class="table-wrap"></div>
         </div>
 
@@ -468,7 +523,7 @@
           <form id="adminPinForm" class="form-grid">
             <label>PIN الحالي<input name="currentPin" type="password" class="control" required></label>
             <label>PIN الجديد<input name="newPin" type="password" minlength="4" class="control" required></label>
-            <button class="primary-btn">تحديث رمز الدخول</button>
+            <button class="primary-btn" type="submit">تحديث رمز الدخول</button>
           </form>
         </div>
 
@@ -476,7 +531,7 @@
         <div class="panel">
           <div class="panel-head"><div><h2>النسخ الاحتياطي</h2><p>تصدير أو استيراد ملف JSON، بما فيه نسخة البرنامج القديم.</p></div></div>
           <div class="button-row">
-            <button class="primary-btn" id="exportBtn">↓ تصدير نسخة احتياطية</button>
+            <button class="primary-btn" id="exportBtn" type="button">↓ تصدير نسخة احتياطية</button>
             <label class="secondary-btn file-label">↑ استيراد نسخة<input id="importFile" type="file" accept="application/json,.json" hidden></label>
           </div>
           <p class="hint">مهم: احتفظ بنسخة خارج الهاتف. حذف التطبيق أو مسح بياناته قد يؤدي إلى حذف البيانات المحلية.</p>
@@ -492,20 +547,20 @@
 
     <!-- شريط التنقل -->
     <nav class="bottom-nav" id="bottomNav">
-      <button class="nav-btn active" data-page="dashboard"><span>⌂</span>الرئيسية</button>
-      <button class="nav-btn" data-page="pos"><span>▣</span>الكاشير</button>
-      <button class="nav-btn" data-page="inventory"><span>▦</span>المخزن</button>
-      <button class="nav-btn" data-page="services"><span>⇄</span>الخدمات</button>
-      <button class="nav-btn more-trigger" id="moreBtn" aria-expanded="false"><span>⋯</span>المزيد</button>
+      <button class="nav-btn active" data-page="dashboard" type="button"><span>⌂</span>الرئيسية</button>
+      <button class="nav-btn" data-page="pos" type="button"><span>▣</span>الكاشير</button>
+      <button class="nav-btn" data-page="inventory" type="button"><span>▦</span>المخزن</button>
+      <button class="nav-btn" data-page="services" type="button"><span>⇄</span>الخدمات</button>
+      <button class="nav-btn more-trigger" id="moreBtn" type="button" aria-expanded="false"><span>⋯</span>المزيد</button>
     </nav>
 
     <div class="more-menu" id="moreMenu" hidden>
-      <button data-page="accounts"><span>♙</span>الحسابات</button>
-      <button data-page="repairs"><span>⌁</span>الصيانة</button>
-      <button data-page="finance"><span>▤</span>الخزينة</button>
-      <button data-page="reports"><span>▥</span>التقارير</button>
-      <button data-page="purchases"><span>▧</span>المشتريات</button>
-      <button data-page="admin"><span>⚙</span>الإدارة</button>
+      <button data-page="accounts" type="button"><span>♙</span>الحسابات</button>
+      <button data-page="repairs" type="button"><span>⌁</span>الصيانة</button>
+      <button data-page="finance" type="button"><span>▤</span>الخزينة</button>
+      <button data-page="reports" type="button"><span>▥</span>التقارير</button>
+      <button data-page="purchases" type="button"><span>▧</span>المشتريات</button>
+      <button data-page="admin" type="button"><span>⚙</span>الإدارة</button>
     </div>
   </div>
 
@@ -516,22 +571,26 @@
       <span class="eyebrow">مرحباً بك</span>
       <h1 id="loginTitle">BRAND STORE</h1>
       <p id="loginMessage">سجل الدخول للمتابعة إلى النظام</p>
+
       <form id="loginForm">
         <label id="loginUserWrap">
           اسم المستخدم
           <input id="loginUsername" name="username" class="control" autocomplete="username" required>
         </label>
+
         <label>
           رمز الدخول
           <input id="loginPin" name="pin" type="password" inputmode="numeric" class="control" autocomplete="current-password" required>
         </label>
+
         <button id="loginSubmit" class="primary-btn full" type="submit">دخول للنظام</button>
       </form>
+
       <small>Brand Store ERP</small>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
   <script src="enhancements.js"></script>
