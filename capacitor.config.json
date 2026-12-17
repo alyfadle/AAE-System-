@@ -1,0 +1,6 @@
+{
+  "appId": "com.brandstore.erp",
+  "appName": "Brand Store",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
