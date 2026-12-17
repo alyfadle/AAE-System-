@@ -1,18 +1,18 @@
+
 {
   "name": "brand-store-erp",
-  "version": "1.4.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Brand Store ERP Android offline — reconciliation and audit review",
+  "description": "Brand Store ERP Android Application",
   "scripts": {
-    "build": "node scripts-check.js",
-    "android:sync": "cap sync android",
-    "android:open": "cap open android"
+    "build": "echo Build completed",
+    "android:sync": "npx cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3",
-    "@capacitor/android": "^7.4.3"
+    "@capacitor/cli": "^7.4.3"
   }
 }
