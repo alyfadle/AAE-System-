@@ -560,3 +560,295 @@ html[data-theme="light"] tbody tr:hover {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   BRAND STORE ERP - PROFESSIONAL SIDE NAV
+   ========================================= */
+
+:root {
+  --sidebar-width: 255px;
+  --sidebar-bg: rgba(13, 22, 40, .97);
+  --sidebar-border: var(--line);
+}
+
+/* مساحة التطبيق */
+body {
+  overflow-x: hidden;
+}
+
+.app-shell {
+  max-width: none;
+  margin: 0;
+  min-height: 100dvh;
+  padding: 0 var(--sidebar-width) 0 0;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+/* القائمة الجانبية */
+#bottomNav.side-nav {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: var(--sidebar-width);
+  height: 100dvh;
+
+  padding: 18px 13px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: var(--sidebar-bg);
+  border-left: 1px solid var(--sidebar-border);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow: -12px 0 35px rgba(0, 0, 0, .16);
+}
+
+/* شعار واسم المتجر */
+#bottomNav .nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 7px 9px 19px;
+  margin-bottom: 8px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+#bottomNav .nav-brand .brand-mark {
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+}
+
+#bottomNav .nav-brand b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .7px;
+}
+
+#bottomNav .nav-brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* عنوان مجموعة الأقسام */
+#bottomNav .nav-section-label {
+  padding: 13px 12px 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .6px;
+}
+
+/* أزرار الأقسام */
+#bottomNav .nav-btn {
+  width: 100%;
+  min-height: 45px;
+
+  padding: 9px 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  background: transparent;
+  color: var(--muted);
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+#bottomNav .nav-btn > span:first-child {
+  width: 22px;
+  flex: 0 0 22px;
+  font-size: 18px;
+  text-align: center;
+}
+
+#bottomNav .nav-btn:hover {
+  background: rgba(120, 150, 210, .09);
+  color: var(--text);
+}
+
+/* القسم النشط */
+#bottomNav .nav-btn.active {
+  color: var(--text);
+
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--blue) 23%, transparent),
+    color-mix(in srgb, var(--blue) 8%, transparent)
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--blue) 25%,
+    transparent
+  );
+
+  box-shadow: inset -3px 0 0 var(--blue);
+}
+
+/* إخفاء زر المزيد القديم */
+#bottomNav .more-trigger {
+  display: none !important;
+}
+
+#moreMenu.sidebar-source {
+  display: none !important;
+}
+
+/* مساحة أسفل القائمة */
+#bottomNav .sidebar-spacer {
+  flex: 1;
+  min-height: 18px;
+}
+
+/* تذييل القائمة */
+#bottomNav .sidebar-footer {
+  padding: 12px 10px 5px;
+  border-top: 1px solid var(--line);
+
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* الهيدر */
+.topbar {
+  width: 100%;
+  z-index: 30;
+}
+
+/* الثيم الزجاجي */
+html[data-style="glass"] #bottomNav.side-nav {
+  background: rgba(15, 24, 43, .75);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+}
+
+/* الوضع الفاتح */
+html[data-theme="light"] #bottomNav.side-nav {
+  --sidebar-bg: rgba(248, 250, 255, .98);
+
+  box-shadow: -12px 0 35px rgba(25, 45, 80, .08);
+}
+
+html[data-theme="light"] #bottomNav .nav-btn.active {
+  color: #1b3156;
+}
+
+/* الأجهزة اللوحية */
+@media (max-width: 900px) {
+  :root {
+    --sidebar-width: 225px;
+  }
+
+  #bottomNav.side-nav {
+    width: var(--sidebar-width);
+    padding: 13px 9px;
+  }
+
+  #bottomNav .nav-btn {
+    font-size: 12px;
+    min-height: 43px;
+  }
+
+  .app-shell {
+    padding-right: var(--sidebar-width);
+  }
+
+  .topbar {
+    padding: 10px 13px;
+  }
+}
+
+/* الهواتف */
+@media (max-width: 560px) {
+  :root {
+    --sidebar-width: 72px;
+  }
+
+  .app-shell {
+    padding-right: var(--sidebar-width);
+  }
+
+  #bottomNav.side-nav {
+    width: var(--sidebar-width);
+    padding: 12px 7px;
+    align-items: center;
+  }
+
+  #bottomNav .nav-brand {
+    justify-content: center;
+    padding: 4px 0 15px;
+    width: 100%;
+  }
+
+  #bottomNav .nav-brand .brand-mark {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+  }
+
+  #bottomNav .nav-brand-copy,
+  #bottomNav .nav-section-label,
+  #bottomNav .nav-label,
+  #bottomNav .sidebar-footer {
+    display: none;
+  }
+
+  #bottomNav .nav-btn {
+    width: 54px;
+    height: 48px;
+    min-height: 48px;
+
+    padding: 7px;
+
+    justify-content: center;
+    gap: 0;
+    border-radius: 12px;
+  }
+
+  #bottomNav .nav-btn > span:first-child {
+    width: auto;
+    flex: 0 0 auto;
+    font-size: 20px;
+  }
+
+  .topbar {
+    height: 66px;
+  }
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  #bottomNav .nav-btn {
+    transition: none;
+  }
+}
